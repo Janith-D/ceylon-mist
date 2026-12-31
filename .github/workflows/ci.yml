@@ -70,7 +70,9 @@ jobs:
         with:
           context: ./frontend
           push: true
-          tags: ghcr.io/janith-d/ceylon-mist-frontend:latest
+          tags: |
+            ghcr.io/janith-d/ceylon-mist-frontend:latest
+            ghcr.io/janith-d/ceylon-mist-frontend:${{ github.sha }}
 
       - name: Build and Push Admin
         uses: docker/build-push-action@v6
@@ -78,7 +80,9 @@ jobs:
           context: ./admin
           file: ./admin/Dockerfile
           push: true
-          tags: ghcr.io/janith-d/ceylon-mist-admin:latest
+          tags: |
+            ghcr.io/janith-d/ceylon-mist-admin:latest
+             ghcr.io/janith-d/ceylon-mist-admin:${{ github.sha }}
 
       - name: Build and Push Backend
         uses: docker/build-push-action@v6
@@ -86,4 +90,6 @@ jobs:
           context: ./backend
           file: ./backend/Dockerfile
           push: true
-          tags: ghcr.io/janith-d/ceylon-mist-backend:latest
+          tags: |
+            ghcr.io/janith-d/ceylon-mist-backend:latest
+            ghcr.io/janith-d/ceylon-mist-backend:${{ github.sha }}     
