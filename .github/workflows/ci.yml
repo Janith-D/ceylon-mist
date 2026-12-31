@@ -76,7 +76,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./admin
-          file: ./admin/DockerFile
+          file: ./admin/Dockerfile
           push: true
           tags: ghcr.io/janith-d/ceylon-mist-admin:latest
 
@@ -84,6 +84,6 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./backend
-          file: ./backend/DockerFile
+          file: ./backend/Dockerfile
           push: true
           tags: ghcr.io/janith-d/ceylon-mist-backend:latest
