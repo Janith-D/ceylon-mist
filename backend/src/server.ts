@@ -23,7 +23,9 @@ import { Faq } from "./models/Faq";
 import { SeoConfig } from "./models/SeoConfig";
 import { GalleryItem } from "./models/GalleryItem";
 
+
 const app = express();
+app.set("trust proxy", 1);
 
 // Security Middleware
 app.use(
