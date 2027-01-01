@@ -4,6 +4,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    image: ghcr.io/janith-d/ceylon-mist-frontend:0263acbb61310e31fe557c0e2e6fd846733c510c
     ports:
       - "3000:3000"
     restart: unless-stopped
@@ -12,6 +13,7 @@ services:
     build:
       context: ./admin
       dockerfile: Dockerfile
+    image: ghcr.io/janith-d/ceylon-mist-admin:0263acbb61310e31fe557c0e2e6fd846733c510c
     ports:
       - "5173:80"
     restart: unless-stopped
@@ -20,6 +22,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: ghcr.io/janith-d/ceylon-mist-backend:0263acbb61310e31fe557c0e2e6fd846733c510c
     env_file:
       - ./backend/.env
     environment:

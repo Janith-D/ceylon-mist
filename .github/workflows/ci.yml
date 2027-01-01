@@ -70,6 +70,8 @@ jobs:
         with:
           context: ./frontend
           push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ vars.PUBLIC_API_URL }}
           tags: |
             ghcr.io/janith-d/ceylon-mist-frontend:latest
             ghcr.io/janith-d/ceylon-mist-frontend:${{ github.sha }}
@@ -80,6 +82,8 @@ jobs:
           context: ./admin
           file: ./admin/Dockerfile
           push: true
+          build-args: |
+            VITE_API_URL=${{ vars.PUBLIC_API_URL }}
           tags: |
             ghcr.io/janith-d/ceylon-mist-admin:latest
              ghcr.io/janith-d/ceylon-mist-admin:${{ github.sha }}
